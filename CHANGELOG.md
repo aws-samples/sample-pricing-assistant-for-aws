@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > Public releases on `aws-samples` follow their own `v1.x.y` tag track, independent of the internal version numbers above. Entries below are labeled with the public tag where they map to an aws-samples release.
 
+## [v1.3.2] - 2026-12-04 - Dependency Security Update (public tag)
+
+No runtime change and no action needed for a running deployment.
+
+### 🔐 Dependency Security Fixes
+
+Dev-only (build and test tooling, not shipped in the images):
+- `minimatch` 11.0.8 → 11.0.10 (via ESLint and Jest; override raised to `>=11.0.10`): fixes GHSA-3924-r96c-gp9w (LOW — a `__proto__` key in the options object can poison the shared matcher cache and change case-sensitivity for later callers)
+
 ## [v1.3.1] - 2026-12-04 - Dependency Security Update (public tag)
 
 Rebuild and redeploy the backend and frontend images to pick up the runtime fixes. No configuration change is needed.
