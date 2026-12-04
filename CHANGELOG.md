@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > Public releases on `aws-samples` follow their own `v1.x.y` tag track, independent of the internal version numbers above. Entries below are labeled with the public tag where they map to an aws-samples release.
 
+## [v1.3.1] - 2026-12-04 - Dependency Security Update (public tag)
+
+Rebuild and redeploy the backend and frontend images to pick up the runtime fixes. No configuration change is needed.
+
+### 🔐 Dependency Security Fixes
+
+Runtime:
+- `ws` 8.21.0 → 8.23.1 (backend WebSocket server; range raised to `^8.23.1`): fixes GHSA-37g9-w4hg-h9qr (HIGH — memory exhaustion via unbounded automatic pong responses)
+- `fast-xml-parser` 5.12.0 → 5.12.1 (frontend, via aws-amplify; override raised), with `fast-xml-builder` 1.3.1 → 1.3.2 and `xml-naming` 0.3.0 → 0.3.1: fixes GHSA-7cfw-w2rf-f3jc (quadratic-time denial of service in the XML validator's attribute scanner)
+
+Dev-only (build and test tooling, not shipped in the images):
+- `cross-spawn` 7.0.6 → 7.1.2 (via ESLint and Jest): fixes GHSA-ghv9-86vm-4v8m (CRITICAL), GHSA-m6qr-m48x-3xhh (HIGH) and GHSA-w3gc-668g-rf8f (HIGH). All three affect Windows only.
+
+`npm audit` now reports 0 vulnerabilities.
+
 ## [v1.3.0] - 2026-11-12 - Claude Opus 5.5 / Sonnet 5.5 + App-Scoped Bedrock Cost Cap (public tag)
 
 ### ⬆ Upgrade Steps (existing deployments)
