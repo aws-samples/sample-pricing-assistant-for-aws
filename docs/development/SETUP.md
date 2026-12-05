@@ -150,9 +150,7 @@ cd backend
 npm run dev             # Start development server with hot reload
 npm run build           # Build TypeScript to JavaScript
 npm run start           # Start production server
-npm run test            # Run Jest tests
-npm run test:watch      # Run tests in watch mode
-npm run test:coverage   # Run tests with coverage report
+npm run test            # Run the pricing parse checks
 ```
 
 ## Development Tools

@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > Public releases on `aws-samples` follow their own `v1.x.y` tag track, independent of the internal version numbers above. Entries below are labeled with the public tag where they map to an aws-samples release.
 
+## [v1.3.3] - 2026-12-04 - Dependency Security Update (public tag)
+
+No runtime change and no action needed for a running deployment.
+
+### 🔐 Dependency Security Fixes
+
+Dev-only (build and test tooling, not shipped in the images):
+- `glob` 7.2.3 → 14.0.7 (via ESLint's cache; new override `^14.0.6`): fixes GHSA-c6wh-w8c3-cv3g
+
+### 🧹 Removed
+- Unused dev dependencies `jest`, `ts-jest`, `@types/jest`, `supertest` and `@types/supertest`, and the backend scripts `test:jest`, `test:watch` and `test:coverage`. The repo has no Jest tests or config; `npm test` runs `backend/scripts/check-pricing-parse.mts` as before.
+
 ## [v1.3.2] - 2026-12-04 - Dependency Security Update (public tag)
 
 No runtime change and no action needed for a running deployment.
