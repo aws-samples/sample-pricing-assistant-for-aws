@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > Public releases on `aws-samples` follow their own `v1.x.y` tag track, independent of the internal version numbers above. Entries below are labeled with the public tag where they map to an aws-samples release.
 
+## [v1.3.4] - 2026-12-25 - Dependency Security Update (public tag)
+
+Rebuild and redeploy the backend image to pick up the runtime fix. No configuration change is needed.
+
+### 🔐 Dependency Security Fixes
+
+Runtime:
+- `axios` 1.21.1 → 1.23.0 (backend MCP client; range raised to `^1.23.0` in `backend` and `frontend`), which also drops its `proxy-from-env` dependency: fixes GHSA-26pv-57r2-4g6r (MEDIUM — with a slash-only `baseURL`, a path starting with a backslash or tab could bypass `allowAbsoluteUrls` and send the request, with its default headers, to another host)
+
 ## [v1.3.3] - 2026-12-04 - Dependency Security Update (public tag)
 
 No runtime change and no action needed for a running deployment.
