@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > Public releases on `aws-samples` follow their own `v1.x.y` tag track, independent of the internal version numbers above. Entries below are labeled with the public tag where they map to an aws-samples release.
 
+## [v1.3.5] - 2026-12-30 - Dependency Security Update (public tag)
+
+No runtime change and no action needed for a running deployment.
+
+### 🔐 Dependency Security Fixes
+
+Dev-only (build and test tooling, not shipped in the images):
+- `minimatch` 11.0.10 → 11.0.31 (via ESLint; override raised to `>=11.0.25`), with `brace-expansion` 5.0.12 → 5.1.6 and `@isaacs/nonrecursive-glob-match` 1.1.0 → 1.1.14: fixes GHSA-p9q2-3w37-w9wr (MEDIUM — a pattern with many repeated brace or extglob groups can make compiling the matcher take superlinear CPU time)
+
 ## [v1.3.4] - 2026-12-25 - Dependency Security Update (public tag)
 
 Rebuild and redeploy the backend image to pick up the runtime fix. No configuration change is needed.
