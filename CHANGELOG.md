@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > Public releases on `aws-samples` follow their own `v1.x.y` tag track, independent of the internal version numbers above. Entries below are labeled with the public tag where they map to an aws-samples release.
 
+## [v1.3.6] - 2026-12-31 - Dependency Security Update (public tag)
+
+Rebuild and redeploy the backend image to pick up the runtime fixes. No configuration change is needed.
+
+### 🔐 Dependency Security Fixes
+
+Runtime:
+- `ws` 8.23.1 → 8.23.4 (backend WebSocket server; range raised to `^8.23.4` in the root and `backend`): fixes GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr, GHSA-8862-65x6-997w and GHSA-25qv-j4h4-x525 (all HIGH — crafted WebSocket frames or compressed messages could exhaust memory, block the event loop or crash the server)
+- `js-yaml` 4.3.2 → 4.3.3 (backend CloudFormation template parser; range raised to `^4.3.3`): fixes GHSA-2xrw-5p2q-h55j (HIGH — a small YAML document with alias fan-out inside sequence mapping keys could use unbounded CPU and memory and crash the process)
+
+Dev-only (build and test tooling, not shipped in the images):
+- `glob` 14.0.7 → 15.0.20 (via ESLint's cache; override raised to `^15.0.14`), with `path-scurry` 3.0.3 → 4.1.8 and `minipass` no longer needed: fixes GHSA-hp5p-9wvv-f553 and GHSA-c2rc-mfgr-7g6v (MEDIUM — an absolute `ignore` pattern could be skipped for some `root` paths), GHSA-ph72-6qx5-m2gq (MEDIUM) and GHSA-w4g8-mp59-hhc3 (LOW) (ignore rules for child paths could be bypassed)
+
 ## [v1.3.5] - 2026-12-30 - Dependency Security Update (public tag)
 
 No runtime change and no action needed for a running deployment.
